@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ContactHub</title>
+    <link rel="stylesheet" href="./css/bootstrap.css">
+    <link rel="stylesheet" href="./icons.css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="position-relative py-5">
+        <nav class="navbar navbar-expand-lg bg-body-tertiary fixed-top">
+            <div class="container">
+                <div class="d-flex align-items-center">
+                    <i class="fa-solid fa-address-book rounded-3 mx-2 fs-5" style="color: #ffffff;"></i>
+                    <div>
+                        <a class="navbar-brand fw-bold fs-3 my-0" href="#">Contact<span class="purple">Hub</span></a>
+                        <p class="fw-medium text-secondary fs-6 my-0">smart contact manager</p>
+                    </div>
+                </div>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+
+                        <li class="nav-item">
+
+                        </li>
+                    </ul>
+
+                    <form class="d-flex align-items-center mx-5" role="search">
+
+                        <button class="btn btn-outline-success mx-2 fw-medium rounded-4 p-2 px-3" id="addBtn"> <i
+                                class="fa-solid fa-plus fw-medium fs-5"></i>Add Contact</button>
+                        <i class="fa-solid fa-bell mx-3"></i>
+                        <i class="fa-solid fa-gear mx-3 "></i>
+                        <div class="pfp">
+                            <img src="./images/avatar-3.jpg">
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </nav>
+        <section class="position-relative py-4">
+            <div class="container p-5">
+                <div class="d-flex mx-2">
+                    <div class="categories d-flex align-items-center rounded-4 p-2 col-sm-12 col-md-6 col-lg-4 mx-2">
+                        <i class="fa-solid fa-users fs-5 me-3 mx-3" style="color: #ffffff;"></i>
+                        <div>
+                            <p class="mb-0 text-secondary">TOTAL</p>
+                            <h3 class="my-0" id="totalContacts"></h3>
+                        </div>
+                    </div>
+                    <div class="categories d-flex align-items-center rounded-4 p-3 col-sm-12 col-md-6 col-lg-4 mx-2">
+                        <i class="fa-solid fa-star fs-5 me-3 mx-2" style="color: #ffffff;"></i>
+                        <div>
+                            <p class="mb-0 text-secondary">FAVORITES</p>
+                            <h3 class="my-0" id="totalFavorites">0</h3>
+                        </div>
+                    </div>
+                    <div class="categories d-flex align-items-center rounded-4 p-2 col-sm-12 col-md-6 col-lg-4 mx-2">
+                        <i class="fa-solid fa-heart-pulse fs-5 me-3 mx-3" style="color: #ffffff;"></i>
+                        <div>
+                            <p class="mb-0 text-secondary">EMERGENCY</p>
+                            <h3 class="my-0" id="totalEmergency">0</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="py-5 d-flex justify-content-between">
+                    <div class="left-side">
+                        <h2 class="fw-bold my-0">All Contacts</h2>
+                        <p class="text-secondary">manage and organize your contacts</p>
+                        <input type="search" class="form-control w-60 p-3 rounded-4 me-3 mb-3"
+                            placeholder="Search By Name,phone or e-mail...." id="searchInput"
+                            oninput="displayContacts()">
+                        <div class="row g-4 row-cols-1 row-cols-sm-2" id="contactData">
+
+                        </div>
+                    </div>
+                    <div class="right-side d-flex flex-column">
+                        <div class="side-panel-box mb-4">
+
+                            <div
+                                class="favorites favs panel-header favorites-header p-3 rounded-top-4 d-flex align-items-center">
+                                <i class="fa-solid fa-star fa-2x me-3 mx-3"></i>
+                                <div>
+                                    <p class="mb-0 fw-bold">FAVORITES</p>
+                                    <p class="my-0 text-secondary" style="font-size: 0.9rem;">quick access to starred
+                                        contacts</p>
+                                </div>
+                            </div>
+
+                            <div class="contacts p-3 bg-white rounded-bottom-4" id="favoritesList">
+                            </div>
+                        </div>
+
+                        <div class="side-panel-box">
+
+                            <div
+                                class="emergencyy favs panel-header emergency-header p-3 rounded-top-4 d-flex align-items-center">
+                                <i class="fa-solid fa-heart-pulse fa-2x me-3 mx-3"></i>
+                                <div>
+                                    <p class="mb-0 fw-bold text-black">EMERGENCY</p>
+                                    <p class="my-0 text-secondary" style="font-size: 0.9rem;">important contacts for
+                                        important calls</p>
+                                </div>
+                            </div>
+
+                            <div class="contacts p-3 bg-white rounded-bottom-4" id="emergencyList">
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+    </div>
+    </div>
+
+    </section>
+    <div class="light-container d-none">
+        <div class="box  position-relative fs-3 rounded-4 p-3 overflow-scroll ">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h4 class="fw-bold">Add New Contact</h4>
+                </div>
+                <div> <i class="fa-solid fa-xmark text-secondary fs-6 closeBtn"></i></div>
+            </div>
+            <div class="profile my-2">
+                <i class="fa-solid fa-user" style="color: #ffffff;"></i>
+                <button class="rounded-3 text-secondary fs-6 my-2 border border-transparent p-1 fw-medium"
+                    id="changeProfile"><i class="fa-solid fa-camera"></i>Change Photo</button>
+            </div>
+            <form class="d-flex flex-column">
+                <label for="fname" class="fs-6 fw-medium my-2">Full Name <span class="red">*</span>
+                    <input type="text" oninput="validateName()"
+                        class="form-control rounded-3 grey-b p-2 border-secondary-subtle my-2"
+                        placeholder="Enter full name" id="fullName"> </label>
+                <p class="alert d-none fs-6 text-danger fw-thin my-0" id="nameMsg">please enter full name</p>
+                <label for="phoneno" class="fs-6 fw-medium my-2">Phone Number <span class="red">*</span>
+                    <input type="number" oninput="validateNumber()"
+                        class="form-control rounded-3 grey-b p-2 border-secondary-subtle my-2"
+                        placeholder="e.g.,01012345678" id="phoneNumber"> </label>
+                <p class="alert d-none fs-6 text-danger fw-thin my-0" id="phoneMsg">please enter a valid egyptian phone
+                    number</p>
+
+                <label for="email" class="fs-6 fw-medium my-2">Email Address
+                    <input type="email" oninput="validateEmail()"
+                        class="form-control rounded-3 grey-b p-2 border-secondary-subtle my-2"
+                        placeholder="name@example.com" id="eMail"> </label>
+                <p class="alert text-danger  d-none fs-6 my-0 fw-thin" id="emailMsg">please enter a valid e-mail address
+                </p>
+                <label for="address" class="fs-6 fw-medium my-2">Address
+                    <input type="text" class="form-control rounded-3 grey-b p-2 border-secondary-subtle my-2"
+                        placeholder="enter address" id="address"> </label>
+                <label for="group" class="fs-6 fw-medium my-2">Group </label>
+                <select class="form-control rounded-3 grey-b p-2 border-secondary-subtle my-2"
+                    placeholder="Select a group" id="group">
+                    <option value="select">select a group</option>
+                    <option value="family">Family</option>
+                    <option value="friends">Friends</option>
+                    <option value="work">work</option>
+                    <option value="other">other</option>
+                </select>
+                <label for="fname" class="fs-6 fw-medium my-2">Notes</label>
+                <input type="text" class="form-control rounded-3 grey-b p-3 border-secondary-subtle my-2"
+                    placeholder="Add notes about this contact" id="notes">
+
+                <div class="d-flex align-content-center my-2">
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="checkbox" id="isFavorite" value="option1">
+                        <label class="form-check-label fs-6 fw-medium text-secondary" for="inlineCheckbox1"> <i
+                                class="fa-solid fa-star" style="color: #f6b604;"></i>Favorite</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="checkbox" id="isEmergency" value="option2">
+                        <label class="form-check-label fs-6 fw-medium text-secondary" for="inlineCheckbox2"><i
+                                class="fa-solid fa-heart-pulse" style="color: #c20000;"></i>Emergency</label>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-around my-4">
+                    <button
+                        class="cancel fs-6 rounded-4 grey-b w-50 mx-1 text-secondary fw-bold p-2 border border-transparent closeBtn">Cancel</button>
+                    <button
+                        class="save fs-6 rounded-4 purple-b w-50 mx-1 text-white fw-bold p-2 border border-transparent"
+                        id="saveBtn" onclick="setContactData('save')"><i class="fa-solid fa-check"></i>Save
+                        Contact</button>
+                    <button
+                        class="save fs-6 rounded-4 purple-b w-50 mx-1 text-white fw-bold p-2 border border-transparent d-none"
+                        id="updateBtn" onclick="setContactData('update')"><i class="fa-solid fa-check"></i>update
+                        Contact</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    </div>
+    <script src="./js/bootstrap.bundle.min.js"></script>
+    <script src="main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="your-custom-script.js"></script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+<!--  <div class="favorites bg-white p-2 pt-0 rounded-4">
+                            <div class="favs d-flex align-items-center bg-warning-subtle rounded-4 ">
+                                <i class="fa-solid fa-star fs-5 me-3 mx-3" style="color: #ffffff;"></i>
+                                <div class="p-1">
+                                    <p class="mb-0 fw-medium">FAVORITES</p>
+                                    <P class="my-0 text-secondary">quick access to starred contacts</P>
+                                </div>
+                            </div>
+                            <div class="contacts d-flex flex-column" id="favoritesList">
+
+                            </div>
+                        </div>
+                          <div class="emergencyy pt-0 my-3 bg-white p-2 rounded-4">
+                <div class="favs d-flex align-items-center bg-danger-subtle rounded-4 ">
+                    <i class="fa-solid fa-heart-pulse fs-5 me-3 mx-3" style="color: #ffffff;"></i>
+                    <div class="p-1">
+                        <p class="mb-0 fw-medium text-black">EMERGENCY</p>
+                        <P class="my-0 text-secondary">important contacts for important calls</P>
+                    </div>
+                </div>
+                <div class="contacts d-flex flex-column" id="emergencyList">
+
+                </div>
+            </div> -->
